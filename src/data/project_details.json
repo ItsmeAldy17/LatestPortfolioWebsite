@@ -912,12 +912,12 @@
     "category": "Web",
     "overview": "Free resume builder that works backwards from the job posting: paste a LinkedIn, JobStreet, or Glints job URL (or the raw text), let AI break down the requirements, generate a draft, refine it in a drag-and-drop template builder, check the ATS score, then export a pixel-accurate PDF. Runs client-side with a bring-your-own-key AI setup, so resumes, imported PDFs, and API keys never leave the browser.",
     "challenge": "Making ATS optimization approachable without a backend: every job site structures its HTML differently, the score has to reflect the actual extracted requirements, and privacy had to be real rather than a promise, with resumes, imported PDFs, and AI keys all kept in the browser.",
-    "result": "Delivered a live platform at loloscvats.web.id with four ATS-aware templates (classic, photo, creative, modern minimal), full Indonesian and English output, PDF import, reorderable sections, and one-click export that auto-fits one page or two.",
+    "result": "Delivered a live platform at loloscvats.web.id with four single-column ATS-readable templates (ATS Classic, ATS + Photo, Creative, Modern Minimal), full Indonesian and English output, PDF import, reorderable sections, a cover letter builder synced with the CV letterhead, and one-click PDF export that auto-fits one page or two.",
     "statistics": {
       "Templates": "4 ATS-ready layouts",
       "Languages": "Indonesian & English",
       "AI Setup": "Bring your own key",
-      "Export": "Pixel-accurate PDF, 1-2 pages"
+      "Export": "Pixel-accurate PDF & Cover Letter"
     },
     "technologies_grouped": {
       "Frontend": [
@@ -928,6 +928,7 @@
       "AI Features": [
         "Job posting analyzer",
         "ATS score",
+        "Cover letter writer",
         "BYOK providers"
       ],
       "Document": [
@@ -942,33 +943,39 @@
     "gallery": [
       {
         "id": 1,
-        "title": "Platform Cover",
-        "description": "LolosCV: build a CV that answers the job posting.",
+        "title": "Landing and Demo Entry",
+        "description": "Redesigned landing page with one-click demo mode and interactive previews across four single-column ATS layouts.",
         "src": "/images/portofolio/web/Cover-Lolos-CV.webp"
       },
       {
         "id": 2,
-        "title": "Job Posting Analyzer",
-        "description": "Paste a LinkedIn, JobStreet, or Glints URL and AI breaks the requirements into critical, important, and nice to have points.",
-        "src": "/images/portofolio/web/LolosCV-JobAnalyzer.webp"
+        "title": "Four ATS Templates",
+        "description": "ATS Classic, ATS + Photo, Creative, and Modern Minimal templates built on one machine-readable reading order.",
+        "src": "/images/portofolio/web/LolosCV-Templates.webp"
       },
       {
         "id": 3,
-        "title": "Template Builder",
-        "description": "Four ATS readable templates with reorderable and hideable sections, bilingual output, and live preview.",
-        "src": "/images/portofolio/web/LolosCV-Builder.webp"
+        "title": "Job Posting Analyzer",
+        "description": "Paste a LinkedIn, JobStreet, or Glints URL or raw job description to break requirements into required, important, and nice-to-have points.",
+        "src": "/images/portofolio/web/LolosCV-JobAnalyzer.webp"
       },
       {
         "id": 4,
-        "title": "ATS Score Check",
-        "description": "Concrete score with keyword matching and actionable fixes mapped to each requirement point.",
-        "src": "/images/portofolio/web/LolosCV-ATSScore.webp"
+        "title": "CV Builder and Live A4 Preview",
+        "description": "Bilingual ID/EN editor with browser auto-save, section reordering, typography controls, and live A4 preview ready for PDF export.",
+        "src": "/images/portofolio/web/LolosCV-Export.webp"
       },
       {
         "id": 5,
-        "title": "PDF Export",
-        "description": "Pixel accurate export that auto fits one page or two, identical to the on screen preview.",
-        "src": "/images/portofolio/web/LolosCV-Export.webp"
+        "title": "ATS Score and Key Point Matching",
+        "description": "Actionable optimization suggestions and per-requirement keyword matching scores mapped against the target role.",
+        "src": "/images/portofolio/web/LolosCV-ATSScore.webp"
+      },
+      {
+        "id": 6,
+        "title": "Cover Letter Builder",
+        "description": "Indonesian and English cover letters synced with the CV letterhead, target company and role, word-count guidance, and PDF print export.",
+        "src": "/images/portofolio/web/LolosCV-CoverLetter.webp"
       }
     ]
   },
