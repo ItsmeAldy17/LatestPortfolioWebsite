@@ -47,33 +47,33 @@ const schema = [
 
   <div class="container-lux pb-28">
     <div class="mb-8 flex flex-wrap items-center gap-2" id="filter-bar">
-      <button data-filter="All" class="filter-pill is-active">All</button>
+      <button type="button" data-filter="All" aria-pressed="true" class="filter-pill is-active">All</button>
       {categories.map((c) => (
-        <button data-filter={c} class="filter-pill">{c}</button>
+        <button type="button" data-filter={c} aria-pressed="false" class="filter-pill">{c}</button>
       ))}
-      <span class="ml-2 text-sm text-gray-500" id="filter-count"></span>
-      <span class="ml-auto flex gap-1 rounded-full border border-white/10 p-1">
-        <button data-sort="newest" class="sort-btn is-active">Newest</button>
-        <button data-sort="oldest" class="sort-btn">Oldest</button>
+      <span class="ml-2 text-sm text-gray-500" id="filter-count" aria-live="polite"></span>
+      <span class="ml-auto flex gap-1 rounded-full border border-white/10 p-1" role="group" aria-label="Sort projects">
+        <button type="button" data-sort="newest" aria-pressed="true" class="sort-btn is-active">Newest</button>
+        <button type="button" data-sort="oldest" aria-pressed="false" class="sort-btn">Oldest</button>
       </span>
     </div>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="project-grid">
-      {projects.map((p) => (
+      {projects.map((p, idx) => (
         <a href={`/projects/${p.id}`} data-category={p.category} data-sort-key={sortKey(p.timeline)} class="tilt border-grad group flex flex-col overflow-hidden rounded-2xl">
           <div class="relative aspect-video overflow-hidden">
-            <img src={p.card_image_src} alt={p.name} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={`view-transition-name: project-${p.id}`} />
-            <span class="absolute right-3 top-3 rounded-full border border-emerald-500/40 bg-gray-950/60 px-2.5 py-1 text-xs text-emerald-400 backdrop-blur-sm">{p.category}</span>
+            <img src={p.card_image_src} alt={p.name} loading={idx < 3 ? 'eager' : 'lazy'} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={`view-transition-name: project-${p.id}`} />
+            <span class="absolute right-3 top-3 rounded-full border border-emerald-400/40 bg-gray-950/75 px-2.5 py-1 text-xs text-emerald-300 backdrop-blur-sm">{p.category}</span>
           </div>
           <div class="flex flex-1 flex-col p-6">
             <h2 class="font-display text-xl font-semibold text-gray-100 transition-colors group-hover:text-neon">{p.name}</h2>
             <p class="mt-1 text-sm text-neon">{p.role}</p>
             <p class="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-400">{p.overview}</p>
-            <div class="mt-4 flex flex-wrap items-center gap-1.5">
+            <div class="mt-4 flex flex-wrap items-center gap-1.5" aria-hidden="true">
               {(stacks.get(p.id) ?? []).slice(0, CARD_STACK).map((t) => (
                 <span class="tech-chip" title={t.label}>
                   {t.icon
-                    ? <img src={t.icon} alt={t.label} width="14" height="14" loading="lazy" decoding="async" />
-                    : <span class="tech-badge__mono" aria-hidden="true">{t.mono}</span>}
+                    ? <img src={t.icon} alt="" width="14" height="14" loading="lazy" decoding="async" />
+                    : <span class="tech-badge__mono">{t.mono}</span>}
                 </span>
               ))}
               {(stacks.get(p.id) ?? []).length > CARD_STACK && (
@@ -83,7 +83,7 @@ const schema = [
               )}
             </div>
             <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-gray-300 group-hover:text-emerald-400">
-              View project <span class="transition-transform group-hover:translate-x-1">→</span>
+              View project <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
             </span>
           </div>
         </a>
@@ -91,51 +91,69 @@ const schema = [
     </div>
 
     <a href="/" class="group mt-16 inline-flex items-center gap-2 font-display text-gray-200 hover:text-emerald-400">
-      <span class="transition-transform group-hover:-translate-x-1">←</span> Back to home
+      <span aria-hidden="true" class="transition-transform group-hover:-translate-x-1">←</span> Back to home
     </a>
   </div>
   <style>
-    .filter-pill { border-radius: 9999px; border: 1px solid rgba(255,255,255,.12); padding: .4rem 1rem; font-size: .85rem; color: #d1d5db; transition: all .2s; }
+    .filter-pill { min-height: 2.35rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.14); padding: .4rem 1rem; font-size: .85rem; color: #d1d5db; transition: all .2s; }
     .filter-pill:hover { border-color: rgba(79,227,255,.6); color: #4fe3ff; }
-    .filter-pill.is-active { background: rgba(30,128,255,.2); border-color: rgba(79,227,255,.7); color: #4fe3ff; font-weight: 600; box-shadow: 0 0 12px rgba(79,227,255,.25); }
-    .sort-btn { border-radius: 9999px; padding: .35rem .9rem; font-size: .85rem; color: #9ca3af; }
-    .sort-btn.is-active { background: rgba(30,128,255,.2); color: #4fe3ff; font-weight: 600; }
+    .filter-pill.is-active { background: rgba(17,104,232,.24); border-color: rgba(79,227,255,.7); color: #4fe3ff; font-weight: 600; }
+    .sort-btn { min-height: 2.1rem; border-radius: 9999px; padding: .35rem .9rem; font-size: .85rem; color: #9ca3af; transition: all .2s; }
+    .sort-btn:hover { color: #e4ebf7; }
+    .sort-btn.is-active { background: rgba(17,104,232,.24); color: #4fe3ff; font-weight: 600; }
   </style>
   <script is:inline>
-    const grid = document.getElementById('project-grid');
-    const cards = grid ? Array.from(grid.children) : [];
-    const pills = Array.from(document.querySelectorAll('.filter-pill'));
-    const sortBtns = Array.from(document.querySelectorAll('.sort-btn'));
-    const count = document.getElementById('filter-count');
-    let activeFilter = 'All';
-    let activeSort = 'newest';
-    const apply = () => {
-      const visible = [];
-      cards.forEach((el) => {
-        const show = activeFilter === 'All' || el.dataset.category === activeFilter;
-        el.classList.toggle('hidden', !show);
-        if (show) visible.push(el);
-      });
-      visible.sort((a, b) => {
-        const ka = parseInt(a.dataset.sortKey || '0');
-        const kb = parseInt(b.dataset.sortKey || '0');
-        return activeSort === 'newest' ? kb - ka : ka - kb;
-      });
-      visible.forEach((c) => grid && grid.appendChild(c));
-      if (count) count.textContent = `Showing ${visible.length} of ${cards.length}`;
-    };
-    pills.forEach((b) => b.addEventListener('click', () => {
-      pills.forEach((x) => x.classList.remove('is-active'));
-      b.classList.add('is-active');
-      activeFilter = b.dataset.filter || 'All';
+    function initProjectFilters() {
+      const grid = document.getElementById('project-grid');
+      if (!grid || grid.dataset.bound) return;
+      grid.dataset.bound = '1';
+      const cards = Array.from(grid.children);
+      const pills = Array.from(document.querySelectorAll('.filter-pill'));
+      const sortBtns = Array.from(document.querySelectorAll('.sort-btn'));
+      const count = document.getElementById('filter-count');
+      let activeFilter = 'All';
+      let activeSort = 'newest';
+      const apply = () => {
+        const visible = [];
+        cards.forEach((el) => {
+          const show = activeFilter === 'All' || el.dataset.category === activeFilter;
+          el.classList.toggle('hidden', !show);
+          if (show) visible.push(el);
+        });
+        visible.sort((a, b) => {
+          const ka = parseInt(a.dataset.sortKey || '0', 10);
+          const kb = parseInt(b.dataset.sortKey || '0', 10);
+          return activeSort === 'newest' ? kb - ka : ka - kb;
+        });
+        visible.forEach((c) => grid.appendChild(c));
+        if (count) count.textContent = `Showing ${visible.length} of ${cards.length}`;
+      };
+      pills.forEach((b) => b.addEventListener('click', () => {
+        pills.forEach((x) => {
+          x.classList.remove('is-active');
+          x.setAttribute('aria-pressed', 'false');
+        });
+        b.classList.add('is-active');
+        b.setAttribute('aria-pressed', 'true');
+        activeFilter = b.dataset.filter || 'All';
+        apply();
+      }));
+      sortBtns.forEach((b) => b.addEventListener('click', () => {
+        sortBtns.forEach((x) => {
+          x.classList.remove('is-active');
+          x.setAttribute('aria-pressed', 'false');
+        });
+        b.classList.add('is-active');
+        b.setAttribute('aria-pressed', 'true');
+        activeSort = b.dataset.sort || 'newest';
+        apply();
+      }));
       apply();
-    }));
-    sortBtns.forEach((b) => b.addEventListener('click', () => {
-      sortBtns.forEach((x) => x.classList.remove('is-active'));
-      b.classList.add('is-active');
-      activeSort = b.dataset.sort || 'newest';
-      apply();
-    }));
-    apply();
+    }
+    initProjectFilters();
+    if (!window.__projFilterListener) {
+      window.__projFilterListener = true;
+      document.addEventListener('astro:page-load', initProjectFilters);
+    }
   </script>
 </PageLayout>

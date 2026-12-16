@@ -11,7 +11,7 @@
         "details": "This course covered the fundamentals of machine learning, including its workflow, supervised learning (classification and regression), unsupervised learning (clustering), feature engineering, overfitting/underfitting, and hyperparameter tuning. The final evaluation involved building supervised and unsupervised learning models on real-world tabular data, with a total duration of 75 hours.",
         "image": "images/certification/dcd-ml-pemula.png",
         "credentialId": "1OP8NN92QXQK",
-        "verificationUrl": "dicoding.com/certificates/1OP8NN92QXQK",
+        "verificationUrl": "https://www.dicoding.com/certificates/1OP8NN92QXQK",
         "skills": [
             "Machine Learning Fundamentals",
             "Supervised Learning",

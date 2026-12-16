@@ -16,7 +16,7 @@
       "id": 1,
       "type": "achievement",
       "name": "Juara 2",
-      "organization": "Hackaton elevAIte Indonesia 2025",
+      "organization": "Hackathon elevAIte Indonesia 2025",
       "year": "2025",
       "date": "20 Juni 2025",
       "description": "Recognized for developing SleepSense, an IoT device for real-time monitoring of Obstructive Sleep Apnea (OSA), integrating ECG, respiratory patterns, and pulse oximetry.",
@@ -41,7 +41,7 @@
   {
       "id": 3,
       "type": "achievement",
-      "name": "People Choice Award",
+      "name": "People's Choice Award",
       "organization": "Samsung Innovation Campus Batch 5",
       "year": "2024",
       "date": "7 September 2024",
@@ -72,7 +72,7 @@
       "year": "2024",
       "date": "18 September 2024",
       "description": "Contributed as a Technology Development team member by developing a Ground Control Station (GCS) for an unmanned aerial vehicle (UAV) focused on national self-reliance and sustainable progress.",
-      "details": "As part of the Technology Development sub-team for Ground Control Station (GCS), I contributed to research about computer vision to mapping aerial object.",
+      "details": "As part of the Technology Development sub-team for Ground Control Station (GCS), I contributed to research on computer vision for aerial object mapping.",
       "image": "images/achievement/Aldy Ardiansyah_Sertifikat_Gamaforce.jpg",
       "category": "Competition",
       "impact": "Advanced UAV Ground Control Station technology for sustainable national development"
@@ -88,6 +88,6 @@
       "details": "The BIN-GO! app was selected among the top 100 solutions worldwide for its innovative approach to addressing environmental challenges through community engagement and alignment with impact on the SDGs.",
       "image": "images/achievement/Aldy Ardiansyah_Global_Top_100.jpg",
       "category": "Competition",
-      "impact": "Contributed as an android developers to sustainable waste management practices in Yogyakarta"
+      "impact": "Contributed as an Android developer to sustainable waste management practices in Yogyakarta"
   }
 ]

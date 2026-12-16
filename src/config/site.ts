@@ -116,7 +116,7 @@ export const faqs = [
   },
   {
     q: 'What AI and OCR projects has Aldy Ardiansyah shipped?',
-    a: 'Recent shipped work includes Intelligent Document Assistant, a RAG document Q&A system with traceable citations that refuses to answer without context; Smart Document Scanner, an OCR pipeline built on RapidOCR and PP-OCRv6 over ONNX Runtime; PasFotoIn, an on-device photo editor running ONNX segmentation in the browser; and LolosCV, an ATS resume builder with job-posting analysis.',
+    a: 'Recent shipped work includes TanyaData, a hybrid RAG (Qdrant + SQLite FTS5) and read-only Text-to-SQL analytics platform with traceable citations; Smart Document Scanner, an OCR pipeline built on RapidOCR and PP-OCRv6 over ONNX Runtime; Intelligent Document Assistant, a document Q&A system that refuses to answer without context; PasFotoIn, an on-device photo editor running ONNX segmentation in the browser; and LolosCV, an ATS resume builder with job-posting analysis.',
   },
   {
     q: 'Which Aldy Ardiansyah is this portfolio about?',

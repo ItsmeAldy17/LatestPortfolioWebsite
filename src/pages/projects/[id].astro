@@ -16,7 +16,22 @@ const related = [
   ...orderedProjects().filter((x) => x.id !== p.id && x.category === p.category),
   ...orderedProjects().filter((x) => x.id !== p.id && x.category !== p.category),
 ].slice(0, 2);
-const isLink = (v: string) => typeof v === 'string' && v.startsWith('http');
+const isLink = (v: unknown): v is string => typeof v === 'string' && v.startsWith('http');
+const repoLabel = (url: string) => {
+  if (url.includes('colab.research.google.com')) return 'Colab Notebook';
+  if (url.includes('kaggle.com')) return 'Kaggle Notebook';
+  if (url.includes('docs.google.com/spreadsheets')) return 'Test Cases';
+  return 'Repository';
+};
+const demoLabel = (url: string) => {
+  if (url.includes('/releases')) return 'Download Release';
+  if (url.includes('/tree/main/apk') || url.endsWith('.apk')) return 'Android APK';
+  if (url.toLowerCase().includes('backend-')) return 'Backend Repo';
+  if (url.includes('github.com/')) return 'Project Org';
+  if (url.includes('universe.roboflow.com')) return 'Dataset';
+  if (url.includes('buildwithangga.com/showcase')) return 'Test Report';
+  return 'Live Demo';
+};
 const stats = Object.entries(p.statistics ?? {});
 const techGroups = Object.entries(p.technologies_grouped ?? {});
 
@@ -68,14 +83,14 @@ const sections = [
     crumbs={[{ name: 'Home', href: '/' }, { name: 'Projects', href: '/projects' }, { name: p.name }]}
   >
     <div slot="meta" class="reveal mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-      <span class="text-gray-400"><span class="text-gray-600">Role</span> | {p.role}</span>
-      <span class="text-gray-400"><span class="text-gray-600">Timeline</span> | {p.timeline}</span>
-      <div class="flex gap-3">
+      <span class="text-gray-300"><span class="text-gray-500">Role</span> <span class="text-gray-600" aria-hidden="true">|</span> {p.role}</span>
+      <span class="text-gray-300"><span class="text-gray-500">Timeline</span> <span class="text-gray-600" aria-hidden="true">|</span> {p.timeline}</span>
+      <div class="flex flex-wrap gap-3">
         {isLink(p.github_link) && (
-          <a href={p.github_link} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/15 px-4 py-1.5 font-medium text-gray-200 transition-colors hover:border-emerald-500/60 hover:text-emerald-400">Repository</a>
+          <a href={p.github_link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[40px] items-center rounded-xl border border-white/15 px-4 py-2 font-medium text-gray-200 transition-colors hover:border-emerald-400/60 hover:text-emerald-300">{repoLabel(p.github_link)}</a>
         )}
         {isLink(p.demo_link) && (
-          <a href={p.demo_link} target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500 px-4 py-1.5 font-semibold text-white transition-colors hover:bg-emerald-600">Live Demo</a>
+          <a href={p.demo_link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[40px] items-center rounded-xl bg-emerald-500 px-4 py-2 font-semibold text-white transition-colors hover:bg-emerald-600">{demoLabel(p.demo_link)}</a>
         )}
       </div>
     </div>

@@ -99,8 +99,9 @@ const jsonLd = buildGraph(schema);
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   </head>
   <body>
-    <div id="scroll-progress"></div>
-    <div id="cursor-glow" transition:persist></div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div id="cursor-glow" aria-hidden="true" transition:persist></div>
     <slot />
 
     <!-- Centralized interactions: re-init on every navigation (View Transitions) -->
@@ -156,26 +157,32 @@ const jsonLd = buildGraph(schema);
       function bindMenu() {
         const btn = document.getElementById('menu-toggle');
         const menu = document.getElementById('mobile-menu');
-        if (!btn || !menu) return;
+        if (!btn || !menu || btn.dataset.bound) return;
+        btn.dataset.bound = '1';
         const inner = menu.firstElementChild;
         let open = false;
-        btn.addEventListener('click', () => {
-          open = !open;
-          menu.style.maxHeight = open ? inner.scrollHeight + 'px' : '0';
+        const setOpen = (next) => {
+          open = next;
+          menu.style.maxHeight = open && inner ? inner.scrollHeight + 'px' : '0';
           btn.setAttribute('aria-expanded', String(open));
-        });
+        };
+        btn.addEventListener('click', () => setOpen(!open));
         menu.querySelectorAll('a').forEach((a) =>
-          a.addEventListener('click', () => {
-            open = false;
-            menu.style.maxHeight = '0';
-            btn.setAttribute('aria-expanded', 'false');
-          })
+          a.addEventListener('click', () => setOpen(false))
         );
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && open) {
+            setOpen(false);
+            btn.focus();
+          }
+        });
       }
 
       function bindMagnetTilt() {
         if (reduce) return;
         document.querySelectorAll('.magnetic').forEach((el) => {
+          if (el.dataset.boundMag) return;
+          el.dataset.boundMag = '1';
           el.addEventListener('pointermove', (e) => {
             const r = el.getBoundingClientRect();
             const x = e.clientX - (r.left + r.width / 2);
@@ -185,6 +192,8 @@ const jsonLd = buildGraph(schema);
           el.addEventListener('pointerleave', () => (el.style.transform = ''));
         });
         document.querySelectorAll('.tilt').forEach((el) => {
+          if (el.dataset.boundTilt) return;
+          el.dataset.boundTilt = '1';
           el.addEventListener('pointermove', (e) => {
             const r = el.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width - 0.5;
@@ -197,26 +206,47 @@ const jsonLd = buildGraph(schema);
 
       function initCarousel() {
         document.querySelectorAll('[data-carousel]').forEach((root) => {
+          if (root.dataset.bound) return;
+          root.dataset.bound = '1';
           const track = root.querySelector('[data-carousel-track]');
           const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
           const n = track ? track.children.length : 0;
           if (!track || n < 2) return;
           let i = 0;
+          let paused = false;
           const go = (k) => {
             i = (k + n) % n;
             track.style.transform = `translateX(-${i * 100}%)`;
-            dots.forEach((d, j) => (j === i ? d.setAttribute('data-active', '') : d.removeAttribute('data-active')));
+            dots.forEach((d, j) => {
+              if (j === i) {
+                d.setAttribute('data-active', '');
+                d.setAttribute('aria-current', 'true');
+              } else {
+                d.removeAttribute('data-active');
+                d.removeAttribute('aria-current');
+              }
+            });
+          };
+          let timer;
+          const stop = () => clearInterval(timer);
+          const restart = () => {
+            stop();
+            if (!reduce && !paused) timer = setInterval(() => go(i + 1), 5500);
           };
           dots.forEach((d, j) => d.addEventListener('click', () => { go(j); restart(); }));
           const prev = root.querySelector('[data-carousel-prev]');
           const next = root.querySelector('[data-carousel-next]');
           if (prev) prev.addEventListener('click', () => { go(i - 1); restart(); });
           if (next) next.addEventListener('click', () => { go(i + 1); restart(); });
-          let timer;
-          const restart = () => {
-            clearInterval(timer);
-            if (!reduce) timer = setInterval(() => go(i + 1), 1500);
-          };
+          root.addEventListener('pointerenter', () => { paused = true; stop(); });
+          root.addEventListener('pointerleave', () => { paused = false; restart(); });
+          root.addEventListener('focusin', () => { paused = true; stop(); });
+          root.addEventListener('focusout', () => { paused = false; restart(); });
+          root.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { go(i - 1); restart(); }
+            if (e.key === 'ArrowRight') { go(i + 1); restart(); }
+          });
+          document.addEventListener('astro:before-preparation', stop, { once: true });
           go(0);
           restart();
         });
@@ -224,6 +254,8 @@ const jsonLd = buildGraph(schema);
 
       function initSpotlight() {
         document.querySelectorAll('.glow-card, .bento-tile, .work-row').forEach((el) => {
+          if (el.dataset.boundSpot) return;
+          el.dataset.boundSpot = '1';
           el.addEventListener('pointermove', (e) => {
             const r = el.getBoundingClientRect();
             el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -233,10 +265,10 @@ const jsonLd = buildGraph(schema);
       }
 
       function initCounters() {
-        const nums = document.querySelectorAll('[data-count]');
+        const nums = Array.from(document.querySelectorAll('[data-count]')).filter((n) => !n.dataset.counted);
         if (!nums.length) return;
+        nums.forEach((n) => (n.dataset.counted = '1'));
         if (reduce || !('IntersectionObserver' in window)) {
-          nums.forEach((n) => (n.textContent = n.textContent));
           return;
         }
         const io = new IntersectionObserver(
@@ -305,9 +337,8 @@ const jsonLd = buildGraph(schema);
       if (!window.__luxInit) {
         window.__luxInit = true;
         document.addEventListener('astro:page-load', init);
-        // Fallback: fire on first load too (astro:page-load fires on SPA nav, not initial load in some configs)
         if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', init);
+          document.addEventListener('DOMContentLoaded', init, { once: true });
         } else {
           init();
         }

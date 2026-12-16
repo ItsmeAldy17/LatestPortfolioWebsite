@@ -6,10 +6,11 @@ type Project = (typeof raw)[number];
 // Ranks eksplisit supaya identitas ML-engineer tidak bergantung posisi file.
 // Urutan kategori: ML -> Web -> IoT -> DE -> Mobile -> sisanya (PM, QA).
 
-// ML, terbaru dulu: 22 = RAG assistant (Oct 2026), 20 = OCR service
-// (Sep-Oct 2026), 17 = thesis web migration (2026), 18 = dataset lead
-// (Sep 2025-Jan 2026), 1 = industry deployment, lalu model-era projects.
-const ML_NEWEST_FIRST = ['22', '20', '17', '18', '1', '3', '2', '4', '7'];
+// ML, terbaru dulu: 27 = TanyaData (Nov-Dec 2026), 22 = RAG assistant
+// (Oct 2026), 20 = OCR service (Sep-Oct 2026), 17 = thesis web migration
+// (2026), 18 = dataset lead (Sep 2025-Jan 2026), 1 = industry deployment,
+// lalu model-era projects.
+const ML_NEWEST_FIRST = ['27', '22', '20', '17', '18', '1', '3', '2', '4', '7'];
 
 // Web, terbaru dulu: 26 = RigDaily (2026), 24 = ShelfOpsRetail (2026),
 // 23 = MyRouter (2026), 21 = PasFotoIn (Oct 2026), 19 = LolosCV (Sep 2026),

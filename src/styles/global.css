@@ -4,6 +4,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
@@ -55,23 +56,43 @@ body::after {
   transition: width 0.1s linear;
 }
 
-/* ---- Animated neon gradient text ---- */
-@keyframes gradient-pan { to { background-position: 200% center; } }
+/* Keyboard accessibility: skip link + high-contrast focus ring */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background: #1168e8;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1rem;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid #4fe3ff;
+  outline-offset: 3px;
+}
+
+/* ---- Display gradient text (calm, static hierarchy accent) ---- */
 .gradient-text {
-  background: linear-gradient(90deg, #38a8ff, #4fe3ff, #9d8cff, #38a8ff);
-  background-size: 200% auto;
+  background: linear-gradient(95deg, #38a8ff 0%, #4fe3ff 52%, #9d8cff 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
-  animation: gradient-pan 5s linear infinite;
 }
-[class~='bg-clip-text'] { background-size: 200% auto; animation: gradient-pan 7s linear infinite; }
 
 /* Neon glow text */
 .text-glow { text-shadow: 0 0 18px rgba(79, 227, 255, 0.55); }
 
 .eyebrow {
-  text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.72rem;
-  font-weight: 600; color: #4fe3ff; text-shadow: 0 0 12px rgba(79, 227, 255, 0.5);
+  text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem;
+  font-weight: 600; color: #4fe3ff;
 }
 
 /* Spacing system */
@@ -175,19 +196,19 @@ body::after {
 
 .hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(79,227,255,0.6), transparent); }
 
-/* Editorial work-list with hover image reveal */
+/* Editorial work-list with hover & keyboard-focus image reveal */
 .work-row { position: relative; border-top: 1px solid rgba(120,180,255,0.12); transition: padding-left .4s cubic-bezier(.22,1,.36,1); }
 .work-row:last-child { border-bottom: 1px solid rgba(120,180,255,0.12); }
-.work-row:hover { padding-left: 1.5rem; }
+.work-row:hover, .work-row:focus-visible { padding-left: 1.5rem; }
 .work-row .work-name { transition: color .3s ease; }
-.work-row:hover .work-name { color: #4fe3ff; text-shadow: 0 0 18px rgba(79,227,255,0.5); }
+.work-row:hover .work-name, .work-row:focus-visible .work-name { color: #4fe3ff; }
 .work-thumb {
-  position: absolute; right: 5rem; top: 50%; width: 240px; height: 150px;
+  position: absolute; right: 5rem; top: 50%; width: 256px; height: 144px;
   transform: translateY(-50%) scale(0.85) rotate(-3deg); opacity: 0; pointer-events: none;
   border-radius: .85rem; overflow: hidden; z-index: 5;
   box-shadow: 0 24px 60px -18px rgba(30,128,255,0.7); transition: opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1);
 }
-.work-row:hover .work-thumb { opacity: 1; transform: translateY(-50%) scale(1) rotate(0); }
+.work-row:hover .work-thumb, .work-row:focus-visible .work-thumb { opacity: 1; transform: translateY(-50%) scale(1) rotate(0); }
 @media (max-width: 900px) { .work-thumb { display: none; } }
 
 /* Marquee */

@@ -1,4 +1,4 @@
-# robots.txt — Aldy Ardiansyah portfolio
+# robots.txt - Aldy Ardiansyah portfolio
 # Allow all crawlers, including AI search bots (GEO / AEO).
 User-agent: *
 Allow: /

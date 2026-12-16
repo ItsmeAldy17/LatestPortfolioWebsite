@@ -108,7 +108,7 @@
     "duration": "7 months",
     "status": "Awaiting publication",
     "description": "Conducted theoretical research comparing YOLOv8 and Re-Detr models for rock detection and classification, extending findings from the Shale Shaker Cuttings Estimations project.",
-    "detailedDescription": "As a assistant researcher from my lecturer, I authored a research paper comparing the effectiveness of YOLOv8 and Re-Detr models in detecting and classifying rock cuttings, building on insights from my internship project. The research focused on theoretical model performance, analyzing metrics such as precision, recall, and computational efficiency for Oil and Gas applications.",
+    "detailedDescription": "As an assistant researcher with my lecturer, I authored a research paper comparing the effectiveness of YOLOv8 and Re-Detr models in detecting and classifying rock cuttings, building on insights from my internship project. The research focused on theoretical model performance, analyzing metrics such as precision, recall, and computational efficiency for Oil and Gas applications.",
     "mainProjects": [
       {
         "name": "Comparative Analysis of YOLOv8 and Re-Detr for Rock Detection (awaiting publication)",
@@ -178,7 +178,7 @@
     ],
     "achievements": [
       "Developed a cross-platform desktop application compatible with Windows 7-11",
-      "Achieve clean integration with existing enterprise systems with WITS-Level-0 data exchange format, reducing data latency",
+      "Achieved clean integration with existing enterprise systems with WITS-Level-0 data exchange format, reducing data latency",
       "Optimized application performance across diverse OS kernels",
       "Collaborated with stakeholders to align application features with business needs",
       "Improved operational efficiency through real-time monitoring capabilities"

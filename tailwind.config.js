@@ -13,20 +13,20 @@ export default {
           100: '#f5f8ff',
           200: '#e4ebf7',
           300: '#c3cfe6',
-          400: '#8b97b4',
-          500: '#5b6680',
+          400: '#93a0bd',
+          500: '#7885a3',
           600: '#2c3650',
           700: '#1b2236',
           800: '#0d1322',
           900: '#070b16',
           950: '#04060e',
         },
-        // Primary accent: ELECTRIC NEON BLUE (remaps "emerald")
+        // Primary accent: ELECTRIC NEON BLUE (remaps "emerald", WCAG AA >= 5:1 with white)
         emerald: {
           300: '#7cc4ff',
           400: '#38a8ff',
-          500: '#1e80ff',
-          600: '#0a5ce0',
+          500: '#1168e8',
+          600: '#0b53c2',
         },
         // Secondary: NEON CYAN (remaps "blue")
         blue: {

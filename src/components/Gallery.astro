@@ -21,10 +21,12 @@ import gallery from '../data/gallery.json';
       ))}
     </div>
 
-    <!-- Dots -->
-    <div class="absolute bottom-5 right-6 flex gap-2" data-carousel-dots>
+    <!-- Dots (44px touch targets around visual indicator) -->
+    <div class="absolute bottom-3 right-5 flex items-center" data-carousel-dots>
       {gallery.map((_, i) => (
-        <button class="h-2 w-2 rounded-full bg-white/30 transition-all data-[active]:w-6 data-[active]:bg-blue-400" aria-label={`Go to slide ${i + 1}`} data-carousel-dot={i}></button>
+        <button class="group flex h-11 min-w-[28px] items-center justify-center px-1" aria-label={`Go to slide ${i + 1}`} data-carousel-dot={i}>
+          <span class="h-2 w-2 rounded-full bg-white/40 transition-all group-data-[active]:w-6 group-data-[active]:bg-blue-400"></span>
+        </button>
       ))}
     </div>
 

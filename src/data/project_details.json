@@ -364,8 +364,8 @@
       },
       {
         "id": 2,
-        "title": "IOT Devive",
-        "description": "IOT Device for Model Implementation.",
+        "title": "IoT Device",
+        "description": "IoT device built for road-line detection deployment.",
         "src": "/images/portofolio/ml/segmentation/sklv/IOT Device MotoRescue.webp"
       }
     ]
@@ -374,7 +374,7 @@
     "id": "8",
     "name": "SleepSense IoT Device for Sleep Apnea Monitoring",
     "role": "IoT Engineer",
-    "timeline": "3 months",
+    "timeline": "April - June 2025",
     "status": "Done",
     "github_link": "https://github.com/aldyardnsyh/Microbacterium_Sleepsense_Hardware",
     "demo_link": "https://github.com/sleepsense-project",
@@ -413,7 +413,7 @@
       {
         "id": 2,
         "title": "Web Dashboard",
-        "description": "Real-time dashboard AI Analytics.",
+        "description": "Clinical dashboard displaying AHI score, apnea and hypopnea event counts, oxygen drop, and sleep stage metrics.",
         "src": "/images/portofolio/iot/Web Dashboard SleepSense.webp"
       }
     ]
@@ -460,8 +460,8 @@
       },
       {
         "id": 2,
-        "title": "Iot Device",
-        "description": "Design of IoT Device.",
+        "title": "IoT Device",
+        "description": "Hardware enclosure design of the wearable tracker.",
         "src": "/images/portofolio/iot/Iot Device Fortuna.webp"
       },
       {
@@ -486,10 +486,10 @@
     "challenge": "Integrating Google Maps for accurate recycling center location tracking, designing an intuitive forum and reporting system, and implementing gamification elements to enhance user engagement while ensuring stable performance on Android devices.",
     "result": "Launched BIN-GO! in Yogyakarta, enabling users to locate recycling centers, report waste issues, and engage in community discussions. The gamification features encouraged sustainable practices, fostering a sense of shared responsibility for a cleaner environment.",
     "statistics": {
-      "Main Features": "Bin-Community",
-      "Second Features": "Bin-Locator",
-      "Third Features": "Bin-Report",
-      "Another Features Gamifications": "Bin-Point"
+      "Main Feature": "Bin-Community",
+      "Second Feature": "Bin-Locator",
+      "Third Feature": "Bin-Report",
+      "Gamification": "Bin-Point"
     },
     "technologies_grouped": {
       "Mobile Development": [
@@ -574,7 +574,7 @@
       {
         "id": 3,
         "title": "Trello Management",
-        "description": "Timeline schecule of project development",
+        "description": "Timeline schedule of project development.",
         "src": "/images/portofolio/pm/Trello Management.webp"
       }
     ]
@@ -1560,6 +1560,89 @@
         "title": "Sync Center",
         "description": "Outbox queue showing rig to office sync state with conflict handling.",
         "src": "/images/portofolio/web/RigDaily-Menu-SyncCenter.webp"
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "name": "TanyaData Analytics & Document Q&A Platform",
+    "role": "Full-Stack AI Engineer",
+    "timeline": "November - December 2026",
+    "status": "Done",
+    "github_link": "https://github.com/aldyardnsyh/TanyaData",
+    "demo_link": "https://www.tanyadata.web.id/",
+    "card_image_src": "/images/portofolio/ml/rag/Cover-TanyaData.webp",
+    "category": "ML",
+    "overview": "Grounded analytics and document question-answering platform for structured datasets (CSV, XLSX, SQLite) and unstructured files (PDF, DOCX, TXT, Markdown). Combines hybrid retrieval over Qdrant and SQLite FTS5 (BM25 and dense multilingual-e5-small fused with Reciprocal Rank Fusion) with read-only SQL execution, returning cited [n] answers, Recharts visualizations, A4 report exports (PDF, CSV, XLSX), and revocable read-only share snapshots.",
+    "challenge": "Keeping answers auditable across mixed tabular and document sources on a 2 GB RAM VPS budget: numbers must come from read-only SQL rather than model guesses, citations must point to real chunks hydrated from SQLite even when secondary indexes fail, scanned PDFs need OCR without holding memory idle, and optional LLMs must never leak ungrounded figures.",
+    "result": "Shipped in split-deploy production at tanyadata.web.id (Vercel frontend plus Dockerized VPS backend behind Caddy) with magic-byte upload checks, layout-aware PDF extraction plus an on-demand PP-OCRv6 microservice, a 3-failure / 60-second Qdrant circuit breaker falling back to FTS5, and an answer gate enforcing numerical grounding. Passed all 31 deterministic ground-truth evaluation cases across SQL, legal Perpres 76/2013 chunking (99.6% structural score), citation deep-links, and guardrails.",
+    "statistics": {
+      "Supported formats": "PDF, DOCX, TXT, MD, CSV, XLSX, SQLite",
+      "Hybrid retrieval": "Qdrant + SQLite FTS5 (RRF k=2)",
+      "Read-only SQL": "SELECT/WITH, EXPLAIN check, 500-row cap",
+      "Ground-truth eval": "31 / 31 cases passed (0% hallucination)"
+    },
+    "technologies_grouped": {
+      "Platform": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "SQLite",
+        "Zod"
+      ],
+      "Retrieval & AI": [
+        "RAG",
+        "Qdrant",
+        "SQLite FTS5",
+        "multilingual-e5-small",
+        "ONNX Runtime",
+        "PP-OCRv6"
+      ],
+      "Visualization & Docs": [
+        "Recharts",
+        "Radix UI",
+        "unpdf",
+        "mammoth",
+        "ExcelJS",
+        "pdf-lib"
+      ],
+      "Deployment": [
+        "Vercel",
+        "Docker Compose",
+        "Caddy"
+      ]
+    },
+    "gallery": [
+      {
+        "id": 1,
+        "title": "Landing and Citation Preview",
+        "description": "Public landing page with an interactive [1] citation preview grounded in a source document page.",
+        "src": "/images/portofolio/ml/rag/Cover-TanyaData.webp"
+      },
+      {
+        "id": 2,
+        "title": "Assistant Workspace",
+        "description": "Saved conversation threads, document-scope selector, and natural-language queries across indexed files and tables.",
+        "src": "/images/portofolio/ml/rag/TanyaData-Assistant.webp"
+      },
+      {
+        "id": 3,
+        "title": "Data Sources and Ingestion",
+        "description": "Upload up to 25 MB across CSV, XLSX, PDF, DOCX, TXT, and Markdown with magic-byte validation and indexing status.",
+        "src": "/images/portofolio/ml/rag/TanyaData-DataSources.webp"
+      },
+      {
+        "id": 4,
+        "title": "Architecture Flow Simulator",
+        "description": "Interactive 4-scenario pipeline walkthrough reading live server runtime status from /api/meta.",
+        "src": "/images/portofolio/ml/rag/TanyaData-Architecture.webp"
+      },
+      {
+        "id": 5,
+        "title": "Reports and A4 Print Preview",
+        "description": "Saved analytical findings with A4 print layout and one-click export to PDF, CSV, and XLSX.",
+        "src": "/images/portofolio/ml/rag/TanyaData-Reports.webp"
       }
     ]
   }
