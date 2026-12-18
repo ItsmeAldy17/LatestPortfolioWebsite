@@ -1,6 +1,17 @@
 import { site, faqs, absoluteUrl, SITE_URL } from '../config/site';
 
 const personId = `${SITE_URL}/#person`;
+const primaryImageId = `${SITE_URL}/#primaryimage`;
+
+export const primaryImageSchema = {
+  '@type': 'ImageObject',
+  '@id': primaryImageId,
+  url: absoluteUrl(site.ogImage),
+  contentUrl: absoluteUrl(site.ogImage),
+  width: 1200,
+  height: 630,
+  caption: `${site.name}, ${site.jobTitle} Portfolio`,
+};
 
 // Person schema: inti identitas untuk Knowledge Panel & AI search.
 export const personSchema = {
@@ -35,6 +46,7 @@ export function buildGraph(extra: object[] = []) {
     '@context': 'https://schema.org',
     '@graph': [
       personSchema,
+      primaryImageSchema,
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
@@ -42,6 +54,7 @@ export function buildGraph(extra: object[] = []) {
         name: `${site.name}: Portfolio`,
         description: site.description,
         publisher: { '@id': personId },
+        image: { '@id': primaryImageId },
         inLanguage: 'en',
       },
       ...extra,
@@ -67,6 +80,9 @@ export function profilePageSchema(url: string) {
     name: `${site.name}: ${site.jobTitle}`,
     about: { '@id': personId },
     mainEntity: { '@id': personId },
+    primaryImageOfPage: { '@id': primaryImageId },
+    image: { '@id': primaryImageId },
+    thumbnailUrl: absoluteUrl(site.ogImage),
   };
 }
 

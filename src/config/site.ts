@@ -30,8 +30,8 @@ export const site = {
   },
   // Foto profil (di public/)
   image: '/profile/Aldy.jpg',
-  // Gambar Open Graph default: landscape 1200x630, dibuat khusus untuk share card.
-  ogImage: '/og-image.png',
+  // Gambar Open Graph default: landscape 1200x630 JPEG (<100 KB) untuk share card & Google preview.
+  ogImage: '/og-image.jpg',
   // Link sosial: dipakai untuk JSON-LD `sameAs` (penting untuk Knowledge Panel & AI)
   social: {
     github: 'https://github.com/aldyardnsyh',
