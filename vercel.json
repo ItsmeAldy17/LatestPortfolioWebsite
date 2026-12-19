@@ -1,0 +1,58 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aldyardnsyh.my.id"
+        }
+      ],
+      "destination": "https://aldyardnsyh.my.id/:path",
+      "permanent": true
+    },
+    {
+      "source": "/all-projects",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/project/:id",
+      "destination": "/projects/:id",
+      "permanent": true
+    },
+    {
+      "source": "/all-achievements",
+      "destination": "/achievements",
+      "permanent": true
+    },
+    {
+      "source": "/all-certifications",
+      "destination": "/certifications",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(sitemap\\.xml|sitemap-index\\.xml|sitemap-0\\.xml)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+      ]
+    },
+    {
+      "source": "/(robots\\.txt|llms\\.txt|llms-full\\.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }
+      ]
+    },
+    {
+      "source": "/og-image.(jpg|png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=86400" }
+      ]
+    }
+  ]
+}

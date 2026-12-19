@@ -1,50 +1,65 @@
 # robots.txt - Aldy Ardiansyah portfolio
-# Allow all crawlers, including AI search bots (GEO / AEO).
+# Allow search engines and AI/LLM crawlers (SEO / GEO / AEO).
 User-agent: *
 Allow: /
 Disallow: /signal
 
-# Explicitly welcome major AI / search crawlers
+# Explicitly welcome major search & AI crawlers while keeping /signal private
 User-agent: Googlebot
 Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
+Disallow: /signal
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /signal
+
+User-agent: Bingbot
+Allow: /
+Disallow: /signal
+
+User-agent: GPTBot
+Allow: /
+Disallow: /signal
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /signal
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /signal
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /signal
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /signal
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /signal
+
+User-agent: Claude-User
+Allow: /
+Disallow: /signal
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /signal
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /signal
 
 User-agent: CCBot
 Allow: /
+Disallow: /signal
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /signal
 
+Sitemap: https://aldyardnsyh.my.id/sitemap.xml
 Sitemap: https://aldyardnsyh.my.id/sitemap-index.xml

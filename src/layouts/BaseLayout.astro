@@ -32,7 +32,8 @@ const {
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.jobTitle}`;
-const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const cleanPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonical = new URL(cleanPath, SITE_URL).href;
 const ogImage = absoluteUrl(image);
 const isDefaultOg = image === site.ogImage;
 const ogImageType = image.endsWith('.webp')
@@ -106,7 +107,8 @@ const jsonLd = buildGraph(schema);
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
     />
 
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
 
     <ClientRouter />
 
